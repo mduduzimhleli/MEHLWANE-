@@ -46,15 +46,12 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", (req, res) => res.status(404).json({ error: "Not found." }));
 
-const PORT = process.env.PORT || 3000;
+console.log("Starting portal...");
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("Portal running on port " + PORT);
+});
 
 init()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log("Portal running at http://localhost:" + PORT);
-    });
-  })
-  .catch((err) => {
-    console.error("Could not start the database:", err);
-    process.exit(1);
-  });
+  .then(() => console.log("Database ready"))
+  .catch((err) => console.error("Database setup failed:", err.message));
