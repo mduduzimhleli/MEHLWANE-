@@ -46,6 +46,8 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", (req, res) => res.status(404).json({ error: "Not found." }));
 
+const PORT = process.env.PORT || 3000;
+
 console.log("Starting portal...");
 
 app.listen(PORT, "0.0.0.0", () => {
